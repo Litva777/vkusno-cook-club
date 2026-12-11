@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВКУСНО — Cook Club</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101214;color:#f5f4ef;font-family:Arial,sans-serif}
+header,main{max-width:1000px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#ff8a35}
+button,input,select,textarea{font:inherit}
+button{background:#ff8a35;color:#21150d;border:0;border-radius:12px;padding:12px;cursor:pointer;font-weight:bold}
+input,select,textarea{background:#202529;color:white;border:1px solid #394147;border-radius:12px;padding:12px}
+.hero{background:linear-gradient(120deg,#50301c,#202629);padding:28px;border-radius:22px;margin:15px 0}
+.hero h1{font-size:40px;margin:8px 0}
+.muted{color:#aab2b6}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tools input{flex:1;min-width:180px}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.chip{white-space:nowrap;background:#202529;color:white;border:1px solid #394147}
+.chip.active{background:#ff8a35;color:#21150d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#1b2023;border:1px solid #30383d;border-radius:18px;overflow:hidden}
+.photo{height:125px;display:grid;place-items:center;font-size:55px;background:#30251e}
+.body{padding:14px}
+.tag{color:#ff8a35;font-size:12px}
+.card h3{margin:6px 0}
+.card p{color:#aab2b6;font-size:13px}
+.row{display:flex;gap:8px;justify-content:space-between}
+.secondary{background:#30383d;color:white}
+dialog{background:#1b2023;color:white;border:1px solid #394147;border-radius:18px;width:94%;max-width:600px;max-height:90vh;overflow:auto;padding:20px}
+dialog::backdrop{background:#000b}
+.form{display:grid;gap:10px}
+textarea{min-height:90px}
+footer{text-align:center;color:#aab2b6;padding:30px}
+@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.card h3{font-size:15px}.photo{height:95px}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="logo">ВКУСНО <span>· Cook Club</span></div>
+<div class="muted">Семейная кулинарная книга</div></div>
+<button id="add">＋ Добавить</button>
+</header>
+<main>
+<section class="hero">
+<div class="muted">ГОТОВЬ С УДОВОЛЬСТВИЕМ</div>
+<h1>Что сегодня приготовим?</h1>
+<p>Любимые рецепты, точные ингредиенты и понятные шаги.</p>
+</section>
+<div class="tools">
+<input id="search" placeholder="🔎 Найти блюдо или ингредиент">
+<select id="sort">
+<option value="new">Сначала новые</option>
+<option value="az">По названию</option>
+<option value="time">По времени</option>
+</select>
+<button class="secondary" id="favorites">♡ Избранное</button>
+</div>
+<nav class="cats" id="cats"></nav>
+<h2 id="heading">Все рецепты</h2>
+<section class="grid" id="list"></section>
+<footer>ВКУСНО — Cook Club</footer>
+</main>
+
+<dialog id="details">
+<button id="closeDetails">Закрыть ✕</button>
+<div id="detailsContent"></div>
+</dialog>
+
+<dialog id="addBox">
+<button id="closeAdd">Закрыть ✕</button>
+<h2>Добавить рецепт</h2>
+<form id="form" class="form">
+<input name="title" placeholder="Название блюда" required>
+<select name="category">
+<option>Повседневные блюда</option>
+<option>Салаты</option>
+<option>Мясные блюда</option>
+<option>Супы</option>
+<option>Выпечка и десерты</option>
+<option>Праздничные рецепты</option>
+<option>Новый год</option>
+<option>Пасха</option>
+<option>Дни рождения</option>
+</select>
+<input name="emoji" placeholder="Эмодзи блюда" value="🍽️">
+<input name="time" type="number" min="1" placeholder="Время в минутах" required>
+<input name="servings" type="number" min="1" value="2" placeholder="Порции" required>
+<textarea name="ingredients" placeholder="Ингредиенты — каждый с новой строки" required></textarea>
+<textarea name="steps" placeholder="Шаги приготовления — каждый с новой строки" required></textarea>
+<button>Сохранить рецепт</button>
+</form>
+</dialog>
+
+<script>
+const recipes=[
+{id:1,title:"Гречка с овощами",category:"Повседневные блюда",emoji:"🥘",time:25,servings:2,ingredients:["Гречка — 160 г","Морковь — 1 шт.","Лук — 1 шт.","Масло — 1 ч. л.","Вода — 350 мл","Соль"],steps:["Промой гречку.","Нарежь лук и морковь.","Обжарь овощи на небольшом огне 5 минут.","Добавь гречку, воду и соль.","Готовь под крышкой около 15 минут."]},
+{id:2,title:"Курица в сливочном соусе",category:"Мясные блюда",emoji:"🍗",time:35,servings:2,ingredients:["Куриное филе — 300 г","Сливки — 150 мл","Лук — 1/2 шт.","Масло — 1 ч. л.","Соль и перец"],steps:["Нарежь курицу.","Измельчи лук.","Обжарь лук на слабом огне.","Добавь курицу и готовь до полной готовности.","Добавь сливки и специи. Прогрей ещё 5 минут."]},
+{id:3,title:"Салат из капусты",category:"Салаты",emoji:"🥗",time:10,servings:2,ingredients:["Капуста — 250 г","Морковь — 1 шт.","Масло — 1 ст. л.","Соль"],steps:["Нашинкуй капусту.","Натри морковь.","Смешай овощи с маслом и солью."]},
+{id:4,title:"Овсянка с яблоком",category:"Повседневные блюда",emoji:"🥣",time:12,servings:1,ingredients:["Овсянка — 50 г","Молоко — 200 мл","Яблоко — 1 шт."],steps:["Налей молоко в кастрюлю.","Добавь овсянку.","Готовь 5–7 минут, помешивая.","Добавь нарезанное яблоко."]},
+{id:5,title:"Картофель по-домашнему",category:"Повседневные блюда",emoji:"🥔",time:30,servings:2,ingredients:["Картофель — 400 г","Лук — 1 шт.","Масло — 1 ст. л.","Соль и перец"],steps:["Нарежь картофель.","Готовь на сковороде с маслом под крышкой 15–20 минут.","Добавь лук и специи.","Готовь до мягкости."]}
+];
+
+const extra=JSON.parse(localStorage.getItem("cookExtra")||"[]");
+let all=[...recipes,...extra];
+let fav=JSON.parse(localStorage.getItem("cookFav")||"[]");
+let category="Все",onlyFav=false;
+const categories=["Все","Новый год","Пасха","Дни рождения","Салаты","Мясные блюда","Супы","Повседневные блюда","Выпечка и десерты","Праздничные рецепты"];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function save(){localStorage.setItem("cookExtra",JSON.stringify(all.filter(r=>r.id>5)));localStorage.setItem("cookFav",JSON.stringify(fav))}
+function render(){
+$("cats").innerHTML=categories.map(c=>`<button class="chip ${c===category?"active":""}" data-cat="${c}">${c}</button>`).join("");
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});
+let q=$("search").value.toLowerCase();
+let a=all.filter(r=>(category==="Все"||r.category===category)&&(!onlyFav||fav.includes(r.id))&&(!q||(r.title+" "+r.ingredients.join(" ")).toLowerCase().includes(q)));
+if($("sort").value==="az")a.sort((x,y)=>x.title.localeCompare(y.title,"ru"));
+if($("sort").value==="time")a.sort((x,y)=>x.time-y.time);
+if($("sort").value==="new")a.sort((x,y)=>y.id-x.id);
+$("heading").textContent=onlyFav?"Избранное":category==="Все"?"Все рецепты":category;
+$("list").innerHTML=a.length?a.map(r=>`
+<article class="card"><div class="photo">${esc(r.emoji)}</div>
+<div class="body"><div class="tag">${esc(r.category)}</div>
+<h3>${esc(r.title)}</h3><p>⏱ ${r.time} мин. · ${r.servings} порц.</p>
+<div class="row"><button class="secondary" data-open="${r.id}">Открыть</button>
+<button class="secondary" data-fav="${r.id}">${fav.includes(r.id)?"♥":"♡"}</button></div>
+</div></article>`).join(""):"<p>Ничего не найдено.</p>";
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openRecipe(+b.dataset.open));
+document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{let id=+b.dataset.fav;fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];save();render()});
+}
+function openRecipe(id){
+let r=all.find(x=>x.id===id);
+$("detailsContent").innerHTML=`<div class="photo">${esc(r.emoji)}</div><h2>${esc(r.title)}</h2><p>${r.time} минут · ${r.servings} порций</p><h3>Ингредиенты</h3><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>Приготовление</h3><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+$("details").showModal();
+}
+$("search").oninput=render;
+$("sort").onchange=render;
+$("favorites").onclick=()=>{onlyFav=!onlyFav;$("favorites").textContent=onlyFav?"Показать все":"♡ Избранное";render()};
+$("add").onclick=()=>$("addBox").showModal();
+$("closeDetails").onclick=()=>$("details").close();
+$("closeAdd").onclick=()=>$("addBox").close();
+$("form").onsubmit=e=>{
+e.preventDefault();
+let f=new FormData(e.target);
+all.push({id:Date.now(),title:f.get("title"),category:f.get("category"),emoji:f.get("emoji")||"🍽️",time:+f.get("time"),servings:+f.get("servings"),ingredients:f.get("ingredients").split("\n").filter(Boolean),steps:f.get("steps").split("\n").filter(Boolean)});
+save();e.target.reset();$("addBox").close();render();
+};
+render();
+</script>
+</body>
+</html>
