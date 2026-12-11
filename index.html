@@ -1,156 +1,306 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="ВКУСНО — Cook Club. Семейная кулинарная книга.">
+<link rel="manifest" href="manifest.webmanifest">
 <title>ВКУСНО — Cook Club</title>
 <style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#191e2b;--panel2:#222a39;--text:#f5f6fa;--muted:#aab2c4;--accent:#ffb84d;--line:#30394b}
 *{box-sizing:border-box}
-body{margin:0;background:#101214;color:#f5f4ef;font-family:Arial,sans-serif}
-header,main{max-width:1000px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:24px;font-weight:bold}
-.logo span{color:#ff8a35}
-button,input,select,textarea{font:inherit}
-button{background:#ff8a35;color:#21150d;border:0;border-radius:12px;padding:12px;cursor:pointer;font-weight:bold}
-input,select,textarea{background:#202529;color:white;border:1px solid #394147;border-radius:12px;padding:12px}
-.hero{background:linear-gradient(120deg,#50301c,#202629);padding:28px;border-radius:22px;margin:15px 0}
-.hero h1{font-size:40px;margin:8px 0}
-.muted{color:#aab2b6}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.tools input{flex:1;min-width:180px}
-.cats{display:flex;gap:8px;overflow:auto;padding:10px 0}
-.chip{white-space:nowrap;background:#202529;color:white;border:1px solid #394147}
-.chip.active{background:#ff8a35;color:#21150d}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.card{background:#1b2023;border:1px solid #30383d;border-radius:18px;overflow:hidden}
-.photo{height:125px;display:grid;place-items:center;font-size:55px;background:#30251e}
-.body{padding:14px}
-.tag{color:#ff8a35;font-size:12px}
-.card h3{margin:6px 0}
-.card p{color:#aab2b6;font-size:13px}
-.row{display:flex;gap:8px;justify-content:space-between}
-.secondary{background:#30383d;color:white}
-dialog{background:#1b2023;color:white;border:1px solid #394147;border-radius:18px;width:94%;max-width:600px;max-height:90vh;overflow:auto;padding:20px}
-dialog::backdrop{background:#000b}
-.form{display:grid;gap:10px}
-textarea{min-height:90px}
-footer{text-align:center;color:#aab2b6;padding:30px}
-@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.card h3{font-size:15px}.photo{height:95px}}
+body{margin:0;background:radial-gradient(circle at top right,#26334b 0,#10131d 42%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 18px 18px;max-width:1100px;margin:auto}
+h1{font-size:clamp(28px,6vw,44px);margin:0;color:var(--accent);letter-spacing:.3px}
+header p{margin:4px 0 0;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:0 18px 48px}
+.searchbox{display:flex;gap:10px;margin:18px 0 8px}
+.searchbox input{flex:1;min-width:0;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:17px;outline:none}
+.searchbox input:focus{border-color:var(--accent)}
+button{border:0;border-radius:12px;background:var(--accent);color:#21180d;font-weight:750;padding:12px 16px;cursor:pointer}
+.hint,.status{color:var(--muted);font-size:13px}
+.status{margin:12px 0 18px}
+.categories{display:flex;gap:8px;overflow:auto;padding:12px 0 18px}
+.chip{white-space:nowrap;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:14px}
+.chip.active{background:var(--accent);color:#21180d;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.recipe{background:linear-gradient(160deg,#202838,#171c28);border:1px solid var(--line);border-radius:18px;padding:17px;cursor:pointer;transition:.15s}
+.recipe:hover{border-color:#64718a;transform:translateY(-2px)}
+.recipe h3{margin:0 0 8px;font-size:19px}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;color:#f3c77f;background:#403322;border-radius:7px;padding:4px 7px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
+.modal.open{display:flex}
+.sheet{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.sheet h2{margin:0 0 8px}
+.close{background:var(--panel2);color:var(--text);font-size:20px;padding:5px 12px}
+.sheet h3{color:var(--accent);margin:22px 0 8px}
+.sheet li{margin:7px 0}
+.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--muted);font-size:12px}
+@media(min-width:700px){.modal{align-items:center}.sheet{max-height:85vh}}
 </style>
 </head>
 <body>
 <header>
-<div><div class="logo">ВКУСНО <span>· Cook Club</span></div>
-<div class="muted">Семейная кулинарная книга</div></div>
-<button id="add">＋ Добавить</button>
+<h1>ВКУСНО</h1>
+<p>Cook Club · семейная кулинарная книга</p>
 </header>
+
 <main>
-<section class="hero">
-<div class="muted">ГОТОВЬ С УДОВОЛЬСТВИЕМ</div>
-<h1>Что сегодня приготовим?</h1>
-<p>Любимые рецепты, точные ингредиенты и понятные шаги.</p>
-</section>
-<div class="tools">
-<input id="search" placeholder="🔎 Найти блюдо или ингредиент">
-<select id="sort">
-<option value="new">Сначала новые</option>
-<option value="az">По названию</option>
-<option value="time">По времени</option>
-</select>
-<button class="secondary" id="favorites">♡ Избранное</button>
+<div class="searchbox">
+<input id="search" type="search" autocomplete="off" placeholder="Один ингредиент: курица, картошка, сыр…">
+<button id="clear" type="button">Сбросить</button>
 </div>
-<nav class="cats" id="cats"></nav>
-<h2 id="heading">Все рецепты</h2>
-<section class="grid" id="list"></section>
-<footer>ВКУСНО — Cook Club</footer>
+
+<div class="hint">Вводи один ингредиент за раз. Поиск выполняется только по рецептам, загруженным в Cook Club.</div>
+<div id="status" class="status">Загружаем кулинарную книгу…</div>
+<nav id="categories" class="categories" aria-label="Категории"></nav>
+<section id="results" class="grid" aria-live="polite"></section>
+
+<div class="footer">После первой загрузки рецепты сохраняются на устройстве. Полная офлайн-библиотека появится после загрузки полного набора рецептов.</div>
 </main>
 
-<dialog id="details">
-<button id="closeDetails">Закрыть ✕</button>
-<div id="detailsContent"></div>
-</dialog>
-
-<dialog id="addBox">
-<button id="closeAdd">Закрыть ✕</button>
-<h2>Добавить рецепт</h2>
-<form id="form" class="form">
-<input name="title" placeholder="Название блюда" required>
-<select name="category">
-<option>Повседневные блюда</option>
-<option>Салаты</option>
-<option>Мясные блюда</option>
-<option>Супы</option>
-<option>Выпечка и десерты</option>
-<option>Праздничные рецепты</option>
-<option>Новый год</option>
-<option>Пасха</option>
-<option>Дни рождения</option>
-</select>
-<input name="emoji" placeholder="Эмодзи блюда" value="🍽️">
-<input name="time" type="number" min="1" placeholder="Время в минутах" required>
-<input name="servings" type="number" min="1" value="2" placeholder="Порции" required>
-<textarea name="ingredients" placeholder="Ингредиенты — каждый с новой строки" required></textarea>
-<textarea name="steps" placeholder="Шаги приготовления — каждый с новой строки" required></textarea>
-<button>Сохранить рецепт</button>
-</form>
-</dialog>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<article class="sheet">
+<div class="sheet-head">
+<div>
+<h2 id="detailTitle"></h2>
+<div id="detailMeta" class="meta"></div>
+</div>
+<button class="close" id="close" aria-label="Закрыть">×</button>
+</div>
+<h3>Ингредиенты</h3>
+<ul id="detailIngredients"></ul>
+<h3>Приготовление</h3>
+<ol id="detailSteps"></ol>
+</article>
+</div>
 
 <script>
-const recipes=[
-{id:1,title:"Гречка с овощами",category:"Повседневные блюда",emoji:"🥘",time:25,servings:2,ingredients:["Гречка — 160 г","Морковь — 1 шт.","Лук — 1 шт.","Масло — 1 ч. л.","Вода — 350 мл","Соль"],steps:["Промой гречку.","Нарежь лук и морковь.","Обжарь овощи на небольшом огне 5 минут.","Добавь гречку, воду и соль.","Готовь под крышкой около 15 минут."]},
-{id:2,title:"Курица в сливочном соусе",category:"Мясные блюда",emoji:"🍗",time:35,servings:2,ingredients:["Куриное филе — 300 г","Сливки — 150 мл","Лук — 1/2 шт.","Масло — 1 ч. л.","Соль и перец"],steps:["Нарежь курицу.","Измельчи лук.","Обжарь лук на слабом огне.","Добавь курицу и готовь до полной готовности.","Добавь сливки и специи. Прогрей ещё 5 минут."]},
-{id:3,title:"Салат из капусты",category:"Салаты",emoji:"🥗",time:10,servings:2,ingredients:["Капуста — 250 г","Морковь — 1 шт.","Масло — 1 ст. л.","Соль"],steps:["Нашинкуй капусту.","Натри морковь.","Смешай овощи с маслом и солью."]},
-{id:4,title:"Овсянка с яблоком",category:"Повседневные блюда",emoji:"🥣",time:12,servings:1,ingredients:["Овсянка — 50 г","Молоко — 200 мл","Яблоко — 1 шт."],steps:["Налей молоко в кастрюлю.","Добавь овсянку.","Готовь 5–7 минут, помешивая.","Добавь нарезанное яблоко."]},
-{id:5,title:"Картофель по-домашнему",category:"Повседневные блюда",emoji:"🥔",time:30,servings:2,ingredients:["Картофель — 400 г","Лук — 1 шт.","Масло — 1 ст. л.","Соль и перец"],steps:["Нарежь картофель.","Готовь на сковороде с маслом под крышкой 15–20 минут.","Добавь лук и специи.","Готовь до мягкости."]}
+const CATEGORIES=[
+"Все","Новый год","Пасха","Дни рождения","Салаты",
+"Мясные блюда","Супы","Повседневные блюда",
+"Выпечка и десерты","Праздничные рецепты"
 ];
 
-const extra=JSON.parse(localStorage.getItem("cookExtra")||"[]");
-let all=[...recipes,...extra];
-let fav=JSON.parse(localStorage.getItem("cookFav")||"[]");
-let category="Все",onlyFav=false;
-const categories=["Все","Новый год","Пасха","Дни рождения","Салаты","Мясные блюда","Супы","Повседневные блюда","Выпечка и десерты","Праздничные рецепты"];
-const $=id=>document.getElementById(id);
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function save(){localStorage.setItem("cookExtra",JSON.stringify(all.filter(r=>r.id>5)));localStorage.setItem("cookFav",JSON.stringify(fav))}
-function render(){
-$("cats").innerHTML=categories.map(c=>`<button class="chip ${c===category?"active":""}" data-cat="${c}">${c}</button>`).join("");
-document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});
-let q=$("search").value.toLowerCase();
-let a=all.filter(r=>(category==="Все"||r.category===category)&&(!onlyFav||fav.includes(r.id))&&(!q||(r.title+" "+r.ingredients.join(" ")).toLowerCase().includes(q)));
-if($("sort").value==="az")a.sort((x,y)=>x.title.localeCompare(y.title,"ru"));
-if($("sort").value==="time")a.sort((x,y)=>x.time-y.time);
-if($("sort").value==="new")a.sort((x,y)=>y.id-x.id);
-$("heading").textContent=onlyFav?"Избранное":category==="Все"?"Все рецепты":category;
-$("list").innerHTML=a.length?a.map(r=>`
-<article class="card"><div class="photo">${esc(r.emoji)}</div>
-<div class="body"><div class="tag">${esc(r.category)}</div>
-<h3>${esc(r.title)}</h3><p>⏱ ${r.time} мин. · ${r.servings} порц.</p>
-<div class="row"><button class="secondary" data-open="${r.id}">Открыть</button>
-<button class="secondary" data-fav="${r.id}">${fav.includes(r.id)?"♥":"♡"}</button></div>
-</div></article>`).join(""):"<p>Ничего не найдено.</p>";
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openRecipe(+b.dataset.open));
-document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{let id=+b.dataset.fav;fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];save();render()});
+const DB_NAME="cook-club-db";
+const STORE="recipes";
+
+let allRecipes=[];
+let activeCategory="Все";
+let query="";
+
+const $=s=>document.querySelector(s);
+
+function clean(s){
+return String(s||"")
+.normalize("NFKC")
+.toLocaleLowerCase("ru")
+.replace(/ё/g,"е")
+.replace(/[^\p{L}\p{N}\s-]/gu," ")
+.replace(/\s+/g," ")
+.trim();
 }
-function openRecipe(id){
-let r=all.find(x=>x.id===id);
-$("detailsContent").innerHTML=`<div class="photo">${esc(r.emoji)}</div><h2>${esc(r.title)}</h2><p>${r.time} минут · ${r.servings} порций</p><h3>Ингредиенты</h3><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>Приготовление</h3><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
-$("details").showModal();
+
+function words(s){
+return clean(s).split(" ").filter(Boolean);
 }
-$("search").oninput=render;
-$("sort").onchange=render;
-$("favorites").onclick=()=>{onlyFav=!onlyFav;$("favorites").textContent=onlyFav?"Показать все":"♡ Избранное";render()};
-$("add").onclick=()=>$("addBox").showModal();
-$("closeDetails").onclick=()=>$("details").close();
-$("closeAdd").onclick=()=>$("addBox").close();
-$("form").onsubmit=e=>{
-e.preventDefault();
-let f=new FormData(e.target);
-all.push({id:Date.now(),title:f.get("title"),category:f.get("category"),emoji:f.get("emoji")||"🍽️",time:+f.get("time"),servings:+f.get("servings"),ingredients:f.get("ingredients").split("\n").filter(Boolean),steps:f.get("steps").split("\n").filter(Boolean)});
-save();e.target.reset();$("addBox").close();render();
-};
+
+function stem(w){
+if(w.length<5)return w;
+return w.replace(/(иями|ями|ами|ого|его|ому|ему|ыми|ими|ать|ять|ить|ый|ий|ая|яя|ое|ее|ые|ие|ых|их|ым|им|ом|ем|ов|ев|ей|ам|ям|ах|ях|у|ю|а|я|ы|и|е|о)$/u,"");
+}
+
+function ingredientTerms(ing){
+const values=[ing.name,...(ing.aliases||[])];
+return new Set(values.flatMap(v=>words(v).map(stem)));
+}
+
+function matchesIngredient(recipe,q){
+const qTokens=words(q).map(stem);
+if(!qTokens.length)return false;
+
+return recipe.ingredients.some(ing=>{
+const terms=ingredientTerms(ing);
+return qTokens.every(t=>[...terms].some(x=>
+x===t||(t.length>=4&&x.length>=4&&(x.startsWith(t)||t.startsWith(x)))
+));
+});
+}
+
+function openDB(){
+return new Promise((resolve,reject)=>{
+const r=indexedDB.open(DB_NAME,1);
+r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id"});
+r.onsuccess=()=>resolve(r.result);
+r.onerror=()=>reject(r.error);
+});
+}
+
+async function saveRecipes(items){
+const db=await openDB();
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(STORE,"readwrite");
+const st=tx.objectStore(STORE);
+items.forEach(x=>st.put(x));
+tx.oncomplete=()=>resolve();
+tx.onerror=()=>reject(tx.error);
+});
+}
+
+async function readRecipes(){
+const db=await openDB();
+return new Promise((resolve,reject)=>{
+const r=db.transaction(STORE).objectStore(STORE).getAll();
+r.onsuccess=()=>resolve(r.result);
+r.onerror=()=>reject(r.error);
+});
+}
+
+async function load(){
+try{
+allRecipes=await readRecipes();
+
+if(!allRecipes.length){
+const r=await fetch("./recipes.json");
+if(!r.ok)throw Error("Не удалось загрузить recipes.json");
+allRecipes=await r.json();
+await saveRecipes(allRecipes);
+}
+
+$("#status").textContent=`В библиотеке загружено рецептов: ${allRecipes.length}.`;
+
+}catch(e){
+$("#status").textContent="Не удалось загрузить базу рецептов. Открой сайт с интернетом хотя бы один раз.";
+console.error(e);
+}
+
+renderCategories();
 render();
+}
+
+function renderCategories(){
+$("#categories").innerHTML="";
+
+CATEGORIES.forEach(c=>{
+const b=document.createElement("button");
+b.className="chip"+(activeCategory===c?" active":"");
+b.textContent=c;
+
+b.onclick=()=>{
+activeCategory=c;
+renderCategories();
+render();
+};
+
+$("#categories").append(b);
+});
+}
+
+function card(r){
+const el=document.createElement("article");
+el.className="recipe";
+el.tabIndex=0;
+
+const h=document.createElement("h3");
+h.textContent=r.title;
+el.append(h);
+
+const m=document.createElement("div");
+m.className="meta";
+m.textContent=`${r.servings} порц. · ${r.timeMinutes} мин. · ${r.difficulty}`;
+el.append(m);
+
+const tags=document.createElement("div");
+tags.className="tags";
+
+(r.categories||[]).slice(0,3).forEach(c=>{
+const t=document.createElement("span");
+t.className="tag";
+t.textContent=c;
+tags.append(t);
+});
+
+el.append(tags);
+el.onclick=()=>showRecipe(r);
+el.onkeydown=e=>{if(e.key==="Enter")showRecipe(r)};
+
+return el;
+}
+
+function render(){
+const host=$("#results");
+host.innerHTML="";
+
+const q=clean(query);
+
+const filtered=allRecipes.filter(r=>
+(activeCategory==="Все"||(r.categories||[]).includes(activeCategory))&&
+(!q||matchesIngredient(r,q)||clean(r.title).includes(q))
+);
+
+if(!filtered.length){
+const e=document.createElement("div");
+e.className="empty";
+e.textContent=q?"Ничего не найдено. Попробуй другой ингредиент.":"В этой категории пока нет рецептов.";
+host.append(e);
+return;
+}
+
+filtered.forEach(r=>host.append(card(r)));
+}
+
+function showRecipe(r){
+$("#detailTitle").textContent=r.title;
+$("#detailMeta").textContent=`${r.servings} порц. · ${r.timeMinutes} мин. · ${r.difficulty}`;
+
+$("#detailIngredients").innerHTML="";
+r.ingredients.forEach(i=>{
+const li=document.createElement("li");
+li.textContent=`${i.name} — ${i.amount}`;
+$("#detailIngredients").append(li);
+});
+
+$("#detailSteps").innerHTML="";
+r.steps.forEach(s=>{
+const li=document.createElement("li");
+li.textContent=s;
+$("#detailSteps").append(li);
+});
+
+$("#modal").classList.add("open");
+}
+
+$("#search").addEventListener("input",e=>{
+query=e.target.value;
+render();
+});
+
+$("#clear").onclick=()=>{
+$("#search").value="";
+query="";
+activeCategory="Все";
+renderCategories();
+render();
+};
+
+$("#close").onclick=()=>$("#modal").classList.remove("open");
+
+$("#modal").onclick=e=>{
+if(e.target.id==="modal")$("#modal").classList.remove("open");
+};
+
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>
+navigator.serviceWorker.register("./sw.js").catch(console.error)
+);
+}
+
+load();
 </script>
 </body>
 </html>
