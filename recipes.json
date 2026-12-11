@@ -1,51 +1,23 @@
+
 [
   {
     "id": "borshch",
     "title": "Український борщ",
-    "categories": [
-      "Звичайні"
-    ],
-    "dayparts": [
-      "Обід",
-      "Вечеря"
-    ],
+    "categories": ["Звичайні"],
+    "dayparts": ["Обід", "Вечеря"],
     "servings": 4,
     "timeMinutes": 70,
     "difficulty": "Середня",
     "image": "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?w=900",
     "ingredients": [
-      {
-        "name": "буряк",
-        "amount": "2 шт."
-      },
-      {
-        "name": "картопля",
-        "amount": "3 шт."
-      },
-      {
-        "name": "капуста",
-        "amount": "200 г"
-      },
-      {
-        "name": "морква",
-        "amount": "1 шт."
-      },
-      {
-        "name": "цибуля",
-        "amount": "1 шт."
-      },
-      {
-        "name": "томатна паста",
-        "amount": "2 ст. л."
-      },
-      {
-        "name": "вода",
-        "amount": "2 л"
-      },
-      {
-        "name": "сіль",
-        "amount": "за смаком"
-      }
+      {"name": "буряк", "amount": "2 шт."},
+      {"name": "картопля", "amount": "3 шт."},
+      {"name": "капуста", "amount": "200 г"},
+      {"name": "морква", "amount": "1 шт."},
+      {"name": "цибуля", "amount": "1 шт."},
+      {"name": "томатна паста", "amount": "2 ст. л."},
+      {"name": "вода", "amount": "2 л"},
+      {"name": "сіль", "amount": "за смаком"}
     ],
     "steps": [
       "Підготуйте овочі: буряк і моркву натріть, цибулю наріжте.",
@@ -58,40 +30,18 @@
   {
     "id": "syrnyky",
     "title": "Сирники домашні",
-    "categories": [
-      "Звичайні"
-    ],
-    "dayparts": [
-      "Сніданок"
-    ],
+    "categories": ["Звичайні"],
+    "dayparts": ["Сніданок"],
     "servings": 2,
     "timeMinutes": 25,
     "difficulty": "Легка",
     "image": "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900",
     "ingredients": [
-      {
-        "name": "кисломолочний сир",
-        "amount": "300 г",
-        "aliases": [
-          "сир"
-        ]
-      },
-      {
-        "name": "яйце",
-        "amount": "1 шт."
-      },
-      {
-        "name": "борошно",
-        "amount": "3 ст. л."
-      },
-      {
-        "name": "цукор",
-        "amount": "1 ст. л."
-      },
-      {
-        "name": "олія",
-        "amount": "1 ст. л."
-      }
+      {"name": "кисломолочний сир", "amount": "300 г", "aliases": ["сир"]},
+      {"name": "яйце", "amount": "1 шт."},
+      {"name": "борошно", "amount": "3 ст. л."},
+      {"name": "цукор", "amount": "1 ст. л."},
+      {"name": "олія", "amount": "1 ст. л."}
     ],
     "steps": [
       "Розімніть сир виделкою.",
@@ -103,35 +53,17 @@
   {
     "id": "pasta",
     "title": "Макарони з сиром",
-    "categories": [
-      "Звичайні"
-    ],
-    "dayparts": [
-      "Обід",
-      "Вечеря",
-      "Нічні страви"
-    ],
+    "categories": ["Звичайні"],
+    "dayparts": ["Обід", "Вечеря", "Нічні страви"],
     "servings": 2,
     "timeMinutes": 20,
     "difficulty": "Легка",
     "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=900",
     "ingredients": [
-      {
-        "name": "макарони",
-        "amount": "180 г"
-      },
-      {
-        "name": "твердий сир",
-        "amount": "80 г"
-      },
-      {
-        "name": "масло",
-        "amount": "20 г"
-      },
-      {
-        "name": "сіль",
-        "amount": "за смаком"
-      }
+      {"name": "макарони", "amount": "180 г"},
+      {"name": "твердий сир", "amount": "80 г"},
+      {"name": "масло", "amount": "20 г"},
+      {"name": "сіль", "amount": "за смаком"}
     ],
     "steps": [
       "Відваріть макарони у підсоленій воді за часом на пакованні.",
@@ -143,34 +75,17 @@
   {
     "id": "potato",
     "title": "Картопляне пюре",
-    "categories": [
-      "Звичайні"
-    ],
-    "dayparts": [
-      "Обід",
-      "Вечеря"
-    ],
+    "categories": ["Звичайні"],
+    "dayparts": ["Обід", "Вечеря"],
     "servings": 3,
     "timeMinutes": 30,
     "difficulty": "Легка",
     "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=900",
     "ingredients": [
-      {
-        "name": "картопля",
-        "amount": "600 г"
-      },
-      {
-        "name": "молоко",
-        "amount": "100 мл"
-      },
-      {
-        "name": "масло",
-        "amount": "25 г"
-      },
-      {
-        "name": "сіль",
-        "amount": "за смаком"
-      }
+      {"name": "картопля", "amount": "600 г"},
+      {"name": "молоко", "amount": "100 мл"},
+      {"name": "масло", "amount": "25 г"},
+      {"name": "сіль", "amount": "за смаком"}
     ],
     "steps": [
       "Очистьте картоплю та наріжте однаковими шматочками.",
@@ -182,38 +97,18 @@
   {
     "id": "chicken",
     "title": "Курка з картоплею в духовці",
-    "categories": [
-      "Звичайні"
-    ],
-    "dayparts": [
-      "Обід",
-      "Вечеря"
-    ],
+    "categories": ["Звичайні"],
+    "dayparts": ["Обід", "Вечеря"],
     "servings": 4,
     "timeMinutes": 60,
     "difficulty": "Середня",
     "image": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=900",
     "ingredients": [
-      {
-        "name": "курячі стегна",
-        "amount": "4 шт."
-      },
-      {
-        "name": "картопля",
-        "amount": "600 г"
-      },
-      {
-        "name": "олія",
-        "amount": "2 ст. л."
-      },
-      {
-        "name": "паприка",
-        "amount": "1 ч. л."
-      },
-      {
-        "name": "сіль",
-        "amount": "за смаком"
-      }
+      {"name": "курячі стегна", "amount": "4 шт."},
+      {"name": "картопля", "amount": "600 г"},
+      {"name": "олія", "amount": "2 ст. л."},
+      {"name": "паприка", "amount": "1 ч. л."},
+      {"name": "сіль", "amount": "за смаком"}
     ],
     "steps": [
       "Розігрійте духовку до 190 °C.",
@@ -225,41 +120,18 @@
   {
     "id": "salad",
     "title": "Салат зі свіжих овочів",
-    "categories": [
-      "Звичайні"
-    ],
-    "dayparts": [
-      "Обід",
-      "Вечеря"
-    ],
+    "categories": ["Звичайні"],
+    "dayparts": ["Обід", "Вечеря"],
     "servings": 2,
     "timeMinutes": 15,
     "difficulty": "Легка",
     "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900",
     "ingredients": [
-      {
-        "name": "помідор",
-        "amount": "2 шт.",
-        "aliases": [
-          "томати"
-        ]
-      },
-      {
-        "name": "огірок",
-        "amount": "1 шт."
-      },
-      {
-        "name": "зелень",
-        "amount": "за смаком"
-      },
-      {
-        "name": "олія",
-        "amount": "1 ст. л."
-      },
-      {
-        "name": "сіль",
-        "amount": "за смаком"
-      }
+      {"name": "помідор", "amount": "2 шт.", "aliases": ["томати"]},
+      {"name": "огірок", "amount": "1 шт."},
+      {"name": "зелень", "amount": "за смаком"},
+      {"name": "олія", "amount": "1 ст. л."},
+      {"name": "сіль", "amount": "за смаком"}
     ],
     "steps": [
       "Помийте овочі та зелень.",
@@ -271,39 +143,18 @@
   {
     "id": "pancakes",
     "title": "Млинці",
-    "categories": [
-      "Звичайні",
-      "День народження"
-    ],
-    "dayparts": [
-      "Сніданок",
-      "Вечеря"
-    ],
+    "categories": ["Звичайні", "День народження"],
+    "dayparts": ["Сніданок", "Вечеря"],
     "servings": 4,
     "timeMinutes": 35,
     "difficulty": "Середня",
     "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=900",
     "ingredients": [
-      {
-        "name": "молоко",
-        "amount": "500 мл"
-      },
-      {
-        "name": "борошно",
-        "amount": "200 г"
-      },
-      {
-        "name": "яйця",
-        "amount": "2 шт."
-      },
-      {
-        "name": "цукор",
-        "amount": "1 ст. л."
-      },
-      {
-        "name": "олія",
-        "amount": "1 ст. л."
-      }
+      {"name": "молоко", "amount": "500 мл"},
+      {"name": "борошно", "amount": "200 г"},
+      {"name": "яйця", "amount": "2 шт."},
+      {"name": "цукор", "amount": "1 ст. л."},
+      {"name": "олія", "amount": "1 ст. л."}
     ],
     "steps": [
       "Збийте яйця з цукром.",
@@ -315,38 +166,18 @@
   {
     "id": "kutia",
     "title": "Різдвяна кутя",
-    "categories": [
-      "Різдво",
-      "Святкові страви"
-    ],
-    "dayparts": [
-      "Вечеря"
-    ],
+    "categories": ["Різдво", "Святкові страви"],
+    "dayparts": ["Вечеря"],
     "servings": 6,
     "timeMinutes": 90,
     "difficulty": "Середня",
     "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900",
     "ingredients": [
-      {
-        "name": "пшениця",
-        "amount": "200 г"
-      },
-      {
-        "name": "мак",
-        "amount": "100 г"
-      },
-      {
-        "name": "мед",
-        "amount": "3 ст. л."
-      },
-      {
-        "name": "родзинки",
-        "amount": "50 г"
-      },
-      {
-        "name": "горіхи",
-        "amount": "50 г"
-      }
+      {"name": "пшениця", "amount": "200 г"},
+      {"name": "мак", "amount": "100 г"},
+      {"name": "мед", "amount": "3 ст. л."},
+      {"name": "родзинки", "amount": "50 г"},
+      {"name": "горіхи", "amount": "50 г"}
     ],
     "steps": [
       "Пшеницю промийте й відваріть до м’якості.",
@@ -358,42 +189,19 @@
   {
     "id": "easter",
     "title": "Великодня паска",
-    "categories": [
-      "Великдень",
-      "Святкові страви"
-    ],
-    "dayparts": [
-      "Сніданок"
-    ],
+    "categories": ["Великдень", "Святкові страви"],
+    "dayparts": ["Сніданок"],
     "servings": 8,
     "timeMinutes": 180,
     "difficulty": "Складна",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/..."
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%BF%D0%B0%D1%81%D0%BA%D0%B0.jpg",
     "ingredients": [
-      {
-        "name": "борошно",
-        "amount": "500 г"
-      },
-      {
-        "name": "молоко",
-        "amount": "200 мл"
-      },
-      {
-        "name": "яйця",
-        "amount": "3 шт."
-      },
-      {
-        "name": "цукор",
-        "amount": "120 г"
-      },
-      {
-        "name": "дріжджі",
-        "amount": "10 г"
-      },
-      {
-        "name": "масло",
-        "amount": "80 г"
-      }
+      {"name": "борошно", "amount": "500 г"},
+      {"name": "молоко", "amount": "200 мл"},
+      {"name": "яйця", "amount": "3 шт."},
+      {"name": "цукор", "amount": "120 г"},
+      {"name": "дріжджі", "amount": "10 г"},
+      {"name": "масло", "amount": "80 г"}
     ],
     "steps": [
       "Підігрійте молоко до теплого стану й розчиніть дріжджі.",
@@ -406,39 +214,18 @@
   {
     "id": "birthday",
     "title": "Святковий фруктовий десерт",
-    "categories": [
-      "День народження",
-      "Святкові страви"
-    ],
-    "dayparts": [
-      "Сніданок",
-      "Нічні страви"
-    ],
+    "categories": ["День народження", "Святкові страви"],
+    "dayparts": ["Сніданок", "Нічні страви"],
     "servings": 4,
     "timeMinutes": 15,
     "difficulty": "Легка",
     "image": "https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=900",
     "ingredients": [
-      {
-        "name": "яблуко",
-        "amount": "1 шт."
-      },
-      {
-        "name": "банан",
-        "amount": "1 шт."
-      },
-      {
-        "name": "апельсин",
-        "amount": "1 шт."
-      },
-      {
-        "name": "йогурт",
-        "amount": "150 г"
-      },
-      {
-        "name": "мед",
-        "amount": "1 ч. л."
-      }
+      {"name": "яблуко", "amount": "1 шт."},
+      {"name": "банан", "amount": "1 шт."},
+      {"name": "апельсин", "amount": "1 шт."},
+      {"name": "йогурт", "amount": "150 г"},
+      {"name": "мед", "amount": "1 ч. л."}
     ],
     "steps": [
       "Помийте та наріжте фрукти.",
