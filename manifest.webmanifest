@@ -1,15 +1,13 @@
 
 {
-  "id": "./",
   "name": "ВКУСНО — Cook Club",
-  "short_name": "Cook Club",
-  "description": "Семейная кулинарная книга с рецептами",
-  "lang": "ru",
+  "short_name": "ВКУСНО",
+  "description": "Сімейна кулінарна книга з рецептами",
+  "lang": "uk",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#10131d",
-  "theme_color": "#10131d",
-  "icons": []
+  "background_color": "#17221c",
+  "theme_color": "#17221c"
 }
