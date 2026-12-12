@@ -441,19 +441,23 @@ a {
   font-weight: 700;
 }
 
-.recipe-info h3 {
+
+.recipe-title {
+  display: block;
   font-family: 'Playfair Display', serif;
   font-size: 23px;
   font-weight: 500;
   margin: 10px 0;
 }
 
-.recipe-info p {
+.recipe-description {
+  display: block;
   font-size: 12px;
   line-height: 1.7;
   color: var(--muted);
   min-height: 40px;
 }
+
 
 .recipe-details {
   display: flex;
