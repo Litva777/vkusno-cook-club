@@ -11,10 +11,10 @@ const categoryData = [
     image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=700&q=85"
   },
   {
-    name: "Великдень",
-    subtitle: "Традиції та смак",
-    image: "https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=700&q=85"
-  },
+  name: "Великдень",
+  subtitle: "Традиції та смак",
+  image: "https://shuba.life/static/content/thumbs/1476x820/0/56/s3723q---c9x5x50px50p-up--b97b8756a0e1263c437e6ecf52b07560.jpg"
+},
   {
     name: "День народження",
     subtitle: "Особливі моменти",
