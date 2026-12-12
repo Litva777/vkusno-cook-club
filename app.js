@@ -137,7 +137,23 @@ function renderCategories() {
     categoryGrid.appendChild(card);
   });
 }
+// Відображення обраних рецептів
+function renderFavorites() {
+  const favorites = recipes.filter(recipe =>
+    favoriteRecipes.includes(recipe.id)
+  );
 
+  favoritesGrid.innerHTML = "";
+
+  favorites.forEach(recipe => {
+    favoritesGrid.appendChild(createRecipeCard(recipe));
+  });
+
+  favoritesCount.textContent = `Обрано: ${favorites.length}`;
+
+  favoritesEmptyState.hidden = favorites.length !== 0;
+  favoritesGrid.hidden = favorites.length === 0;
+}
 function createRecipeCard(recipe) {
   const card = document.createElement("button");
   card.className = "recipe-card";
