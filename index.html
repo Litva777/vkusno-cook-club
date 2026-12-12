@@ -1,421 +1,95 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#18231e">
-<link rel="manifest" href="manifest.webmanifest">
-<title>ВКУСНО — Cook Club</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26382e">
+  <meta name="description" content="ВКУСНО — Cook Club. Рецепти для всієї родини.">
+  <title>ВКУСНО — Cook Club</title>
 
-<style>
-:root {
-  --gold:#e8bd75;
-  --glass:#101914c9;
-  --line:#ffffff35;
-  --white:#fff;
-}
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  color:#fff;
-  font:16px system-ui,-apple-system,Segoe UI,sans-serif;
-  background:#17221c url('./kitchen-background.png') center/cover fixed no-repeat;
-}
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  background:linear-gradient(120deg,#08110ddd,#101a16a8 55%,#101a1680);
-  z-index:-1;
-}
-.wrap {
-  max-width:1180px;
-  margin:auto;
-  padding:24px 18px 50px;
-}
-.hero {
-  text-align:center;
-  padding:34px 14px 24px;
-}
-.brand {
-  font-family:Georgia,serif;
-  font-weight:800;
-  letter-spacing:2px;
-  font-size:clamp(38px,8vw,76px);
-  text-shadow:0 4px 22px #000;
-}
-.brand span { color:var(--gold); }
-.tag {
-  color:#f4e6d0;
-  font-size:18px;
-  margin:4px 0 25px;
-}
-.searchbox {
-  max-width:720px;
-  margin:auto;
-  display:flex;
-  gap:8px;
-  background:#fff;
-  padding:7px;
-  border-radius:18px;
-  box-shadow:0 12px 35px #0006;
-}
-.searchbox input {
-  flex:1;
-  min-width:0;
-  border:0;
-  padding:13px;
-  color:#25332b;
-  font-size:16px;
-  outline:0;
-}
-.searchbox button,.btn {
-  border:0;
-  border-radius:12px;
-  background:var(--gold);
-  color:#251b10;
-  padding:12px 18px;
-  font-weight:800;
-  cursor:pointer;
-}
-.panel {
-  background:var(--glass);
-  border:1px solid var(--line);
-  backdrop-filter:blur(14px);
-  border-radius:22px;
-  padding:20px;
-  margin:16px 0;
-  box-shadow:0 12px 35px #0003;
-}
-h2 { font-size:22px; margin:0 0 15px; }
-.categories {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:10px;
-}
-.cat {
-  min-height:82px;
-  text-align:left;
-  border:1px solid #ffffff30;
-  border-radius:16px;
-  padding:13px;
-  background:#ffffff12;
-  color:white;
-  cursor:pointer;
-  font-weight:750;
-}
-.cat span {
-  display:block;
-  font-size:25px;
-  margin-bottom:5px;
-}
-.cat.active,.pill.active {
-  background:#e8bd75;
-  color:#21190f;
-  border-color:#e8bd75;
-}
-.filters {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.pill {
-  border:1px solid #ffffff45;
-  border-radius:999px;
-  padding:9px 14px;
-  background:#ffffff12;
-  color:white;
-  cursor:pointer;
-}
-.meta {
-  color:#e7ddce;
-  font-size:13px;
-  margin:0 0 12px;
-}
-.recipes {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:15px;
-}
-.recipe {
-  overflow:hidden;
-  border:1px solid #ffffff35;
-  border-radius:18px;
-  background:#101914df;
-}
-.recipe img {
-  width:100%;
-  height:155px;
-  object-fit:cover;
-  display:block;
-}
-.recipebody { padding:14px; }
-.recipe h3 { margin:0 0 7px; font-size:18px; }
-.recipe p {
-  margin:0;
-  color:#e5d9c8;
-  font-size:13px;
-}
-.recipe button {
-  margin-top:12px;
-  width:100%;
-}
-.empty {
-  text-align:center;
-  padding:25px;
-  color:#eee;
-}
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:5;
-  padding:20px;
-  overflow:auto;
-}
-.modal.open { display:block; }
-.dialog {
-  max-width:650px;
-  margin:4vh auto;
-  background:#17231d;
-  border:1px solid #ffffff40;
-  border-radius:20px;
-  padding:22px;
-}
-.dialog img {
-  width:100%;
-  max-height:240px;
-  object-fit:cover;
-  border-radius:14px;
-}
-.close {
-  float:right;
-  background:transparent;
-  color:white;
-  border:1px solid #ffffff55;
-  border-radius:10px;
-  padding:7px 12px;
-}
-.dialog li {
-  margin:7px 0;
-  color:#f1e9dc;
-}
-.note {
-  font-size:12px;
-  color:#d6c8b3;
-  text-align:center;
-  margin-top:20px;
-}
-@media(max-width:560px) {
-  .wrap { padding:10px; }
-  .hero { padding-top:30px; }
-  .searchbox { flex-wrap:wrap; }
-  .searchbox button { width:100%; }
-  .panel { padding:15px; }
-}
-</style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
-<main class="wrap">
+  <header class="cover">
+    <img
+      class="cover-image"
+      src="./images/kitchen-cover.png"
+      alt="ВКУСНО — Cook Club. Готуємо з любов’ю!"
+      fetchpriority="high"
+    >
+  </header>
 
-<header class="hero">
-  <div class="brand">ВКУСНО <span>✦</span></div>
-  <div style="font-weight:700;letter-spacing:3px">COOK CLUB</div>
-  <p class="tag">Смачні рецепти для всієї родини</p>
+  <main class="page">
 
-  <div class="searchbox">
-    <input id="search" type="search"
-      placeholder="Знайдіть рецепт за одним інгредієнтом…">
-    <button id="clear">Очистити</button>
-  </div>
-</header>
+    <section class="welcome">
+      <p class="eyebrow">СІМЕЙНА КУЛІНАРНА КНИГА</p>
+      <h1>Ласкаво просимо до Cook Club!</h1>
+      <p>Знаходьте улюблені страви, відкривайте нові смаки та готуйте з любов’ю.</p>
+    </section>
 
-<section class="panel">
-  <h2>🍽️ Категорії</h2>
-  <div class="categories" id="categories"></div>
-</section>
+    <section class="search-section" aria-label="Пошук рецептів">
+      <label for="searchInput">Що бажаєте приготувати?</label>
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Введіть один інгредієнт, наприклад: курка"
+          autocomplete="off"
+        >
+        <button id="clearSearch" type="button">Очистити</button>
+      </div>
+      <p class="search-hint">Шукайте за одним інгредієнтом: курка, картопля, сир, помідор…</p>
+    </section>
 
-<section class="panel">
-  <h2>🕒 Час прийому їжі</h2>
-  <div class="filters" id="dayparts"></div>
-</section>
+    <section class="catalog-section">
+      <div class="section-heading">
+        <p class="eyebrow">ОБИРАЙТЕ НАСТРІЙ</p>
+        <h2>Категорії рецептів</h2>
+        <p>Страви на кожен день і для особливих подій.</p>
+      </div>
 
-<section class="panel">
-  <h2 id="resultTitle">Усі рецепти</h2>
-  <p class="meta" id="count"></p>
-  <div class="recipes" id="recipes"></div>
-  <p class="note">
-    Каталог поповнюється. Зараз у локальній демонстраційній базі
-    10 рецептів. Після додавання повної бази її можна буде використовувати офлайн.
-  </p>
-</section>
+      <div class="category-grid" id="categories"></div>
+    </section>
 
-</main>
+    <section class="catalog-section">
+      <div class="section-heading">
+        <p class="eyebrow">НА БУДЬ-ЯКИЙ ЧАС</p>
+        <h2>Час прийому їжі</h2>
+      </div>
 
-<div class="modal" id="modal">
-  <article class="dialog">
-    <button class="close" id="close">Закрити ✕</button>
-    <div id="details"></div>
-  </article>
-</div>
+      <div class="meal-filters" id="mealFilters"></div>
+    </section>
 
-<script>
-let all=[],category='Усі',daypart='Усі';
+    <section class="recipes-section" id="recipeCatalog">
+      <div class="section-heading">
+        <p class="eyebrow">КУЛІНАРНА КОЛЕКЦІЯ</p>
+        <h2 id="resultsTitle">Усі рецепти</h2>
+        <p id="resultsCount">Завантаження рецептів…</p>
+      </div>
 
-const cats=[
-  ['Усі','🍴'],
-  ['Звичайні','🥘'],
-  ['Новий рік','🎄'],
-  ['Великдень','🐣'],
-  ['День народження','🎂'],
-  ['Різдво','⭐'],
-  ['Святкові страви','🎉'],
-  ['Інші свята','🎊']
-];
+      <div class="recipe-grid" id="recipeList"></div>
 
-const meals=[
-  'Усі',
-  'Сніданок',
-  'Обід',
-  'Вечеря',
-  'Нічні страви'
-];
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>Рецептів не знайдено</h3>
+        <p>Спробуйте інший інгредієнт або виберіть іншу категорію.</p>
+      </div>
+    </section>
 
-const $=id=>document.getElementById(id);
+    <footer class="footer">
+      <p>ВКУСНО — Cook Club</p>
+      <span>Готуємо з любов’ю!</span>
+    </footer>
 
-function norm(s) {
-  return (s||'')
-    .toLocaleLowerCase('uk')
-    .normalize('NFC')
-    .replace(/[’‘`]/g,"'")
-    .trim();
-}
+  </main>
 
-function renderFilters() {
-  $('categories').innerHTML=cats.map(([n,e])=>
-    `<button class="cat ${category===n?'active':''}" data-cat="${n}">
-      <span>${e}</span>${n}
-    </button>`
-  ).join('');
+  <dialog class="recipe-dialog" id="recipeDialog">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="Закрити">✕</button>
+    <div id="recipeDetails"></div>
+  </dialog>
 
-  $('dayparts').innerHTML=meals.map(n=>
-    `<button class="pill ${daypart===n?'active':''}" data-meal="${n}">
-      ${n}
-    </button>`
-  ).join('');
-}
-
-function render() {
-  let q=norm($('search').value);
-
-  let list=all.filter(r=>
-    (category==='Усі'||(r.categories||[]).includes(category)) &&
-    (daypart==='Усі'||(r.dayparts||[]).includes(daypart)) &&
-    (!q||(r.title+' '+(r.ingredients||[])
-      .flatMap(i=>[i.name,...(i.aliases||[])])
-      .join(' '))
-      .toLocaleLowerCase('uk').includes(q))
-  );
-
-  $('resultTitle').textContent=q
-    ?`Результати пошуку: «${$('search').value}»`
-    :'Усі рецепти';
-
-  $('count').textContent=`Знайдено рецептів: ${list.length}`;
-
-  $('recipes').innerHTML=list.length
-    ?list.map(r=>`
-      <article class="recipe">
-        <img src="${r.image}" alt="${r.title}" loading="lazy">
-        <div class="recipebody">
-          <h3>${r.title}</h3>
-          <p>⏱ ${r.timeMinutes} хв · 👥 ${r.servings} порц. · ${r.difficulty}</p>
-          <button class="btn" data-open="${r.id}">
-            Переглянути рецепт
-          </button>
-        </div>
-      </article>
-    `).join('')
-    :'<div class="empty">За цими умовами рецептів не знайдено. Спробуйте інший інгредієнт або категорію.</div>';
-
-  renderFilters();
-}
-
-function openRecipe(id) {
-  let r=all.find(x=>x.id===id);
-  if(!r)return;
-
-  $('details').innerHTML=`
-    <h2>${r.title}</h2>
-    <img src="${r.image}" alt="${r.title}">
-    <p>⏱ ${r.timeMinutes} хв · 👥 ${r.servings} порц. · ${r.difficulty}</p>
-    <h3>Інгредієнти</h3>
-    <ul>
-      ${r.ingredients.map(i=>`<li>${i.name} — ${i.amount}</li>`).join('')}
-    </ul>
-    <h3>Приготування</h3>
-    <ol>
-      ${r.steps.map(s=>`<li>${s}</li>`).join('')}
-    </ol>
-  `;
-
-  $('modal').classList.add('open');
-}
-
-document.addEventListener('click',e=>{
-  let c=e.target.closest('[data-cat]');
-  let m=e.target.closest('[data-meal]');
-  let o=e.target.closest('[data-open]');
-
-  if(c) {
-    category=c.dataset.cat;
-    render();
-  }
-
-  if(m) {
-    daypart=m.dataset.meal;
-    render();
-  }
-
-  if(o)openRecipe(o.dataset.open);
-});
-
-$('search').addEventListener('input',render);
-
-$('clear').onclick=()=>{
-  $('search').value='';
-  category='Усі';
-  daypart='Усі';
-  render();
-};
-
-$('close').onclick=()=>$('modal').classList.remove('open');
-
-$('modal').onclick=e=>{
-  if(e.target===$('modal'))
-    $('modal').classList.remove('open');
-};
-
-fetch('./recipes.json')
-  .then(r=>r.json())
-  .then(data=>{
-    all=data;
-    render();
-  })
-  .catch(()=>{
-    $('count').textContent=
-      'Не вдалося завантажити recipes.json. Перевірте, що файл лежить поруч з index.html.';
-  });
-
-if('serviceWorker'in navigator)
-  window.addEventListener('load',()=>
-    navigator.serviceWorker.register('./sw.js').catch(()=>{})
-  );
-</script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
