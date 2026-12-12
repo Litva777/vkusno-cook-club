@@ -384,6 +384,7 @@ a {
 }
 
 .recipe-card {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -393,10 +394,50 @@ a {
   color: var(--ink);
   font: inherit;
   text-align: left;
-  appearance: none;
   overflow: hidden;
-  cursor: pointer;
   transition: transform .25s, box-shadow .25s;
+}
+
+.recipe-card-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recipe-card-open:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+.recipe-image {
+  display: block;
+}
+
+.favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #bd4545;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .15);
+  transition: transform .2s;
+}
+
+.favorite-button:hover {
+  transform: scale(1.12);
 }
 
 .recipe-card:hover {
