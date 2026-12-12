@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="ВКУСНО — Cook Club. Колекція смачних рецептів на кожен день і свято.">
+  <title>ВКУСНО — Cook Club</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://images.unsplash.com">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="ВКУСНО — на головну">
+      <span class="logo-icon">✳</span>
+      <span>ВКУСНО<span class="logo-small">COOK CLUB</span></span>
+    </a>
+
+    <button class="menu-button" id="menuButton" aria-label="Відкрити меню">☰</button>
+
+    <nav class="navigation" id="navigation">
+      <a href="#categories">Категорії</a>
+      <a href="#recipes">Рецепти</a>
+      <a href="#about">Про клуб</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-label">ТВОЯ КУЛІНАРНА КОЛЕКЦІЯ</span>
+        <h1>Готувати — це<br><span>любити.</span></h1>
+        <p>Натхнення для смачних моментів щодня.</p>
+        <a class="hero-button" href="#recipes">Знайти рецепт <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <div>
+        <span class="section-label">ВІТАЄМО У КЛУБІ</span>
+        <h2>Що сьогодні<br>приготуємо?</h2>
+      </div>
+      <p>Збирай улюблені рецепти, відкривай нові смаки та створюй особливі моменти на своїй кухні.</p>
+    </section>
+
+    <section class="categories-section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">ОБИРАЙ НАСТРІЙ</span>
+          <h2>Категорії</h2>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="recipes-section" id="recipes">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">НАТХНЕННЯ ДЛЯ КУХНІ</span>
+          <h2>Наші рецепти</h2>
+        </div>
+        <span class="recipe-count" id="recipeCount"></span>
+      </div>
+
+      <div class="search-area">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Знайти страву або інгредієнт..." autocomplete="off">
+          <button id="clearSearch" aria-label="Очистити пошук">×</button>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <span class="filter-title">Час прийому їжі</span>
+        <div class="filter-list" id="mealFilters">
+          <button class="filter-button active" data-meal="Усі">Усі</button>
+          <button class="filter-button" data-meal="Сніданок">Сніданок</button>
+          <button class="filter-button" data-meal="Обід">Обід</button>
+          <button class="filter-button" data-meal="Вечеря">Вечеря</button>
+          <button class="filter-button" data-meal="Нічні страви">Нічні страви</button>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <span class="filter-title">Тип добірки</span>
+        <div class="filter-list" id="typeFilters">
+          <button class="filter-button active" data-category="Усі">Усі рецепти</button>
+          <button class="filter-button" data-category="Звичайні">Звичайні</button>
+          <button class="filter-button" data-category="Новий рік">Новий рік</button>
+          <button class="filter-button" data-category="Великдень">Великдень</button>
+          <button class="filter-button" data-category="День народження">День народження</button>
+        </div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span>🍽️</span>
+        <h3>Нічого не знайдено</h3>
+        <p>Спробуйте змінити пошуковий запит або фільтри.</p>
+        <button class="reset-button" id="resetFilters">Скинути фільтри</button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-image"></div>
+      <div class="about-content">
+        <span class="section-label">НАША ФІЛОСОФІЯ</span>
+        <h2>Смак починається<br>з натхнення.</h2>
+        <p>ВКУСНО — це місце, де зібрані рецепти для повсякденних обідів, сімейних вечерь і найтепліших свят.</p>
+        <a href="#recipes" class="text-link">Переглянути рецепти →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="#">
+      <span class="logo-icon">✳</span>
+      <span>ВКУСНО<span class="logo-small">COOK CLUB</span></span>
+    </a>
+    <p>Готуй із задоволенням. Ділись смаком.</p>
+    <span class="copyright">© 2026 ВКУСНО — Cook Club</span>
+  </footer>
+
+  <div class="modal" id="recipeModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрити">×</button>
+      <img class="modal-image" id="modalImage" src="" alt="">
+      <div class="modal-content">
+        <span class="section-label" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-meta">
+          <span>◷ <b id="modalTime"></b></span>
+          <span>♧ <b id="modalServings"></b></span>
+          <span>♨ <b id="modalMeal"></b></span>
+        </div>
+        <div class="modal-columns">
+          <div>
+            <h3>Інгредієнти</h3>
+            <ul id="modalIngredients"></ul>
+          </div>
+          <div>
+            <h3>Приготування</h3>
+            <ol id="modalSteps"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.log("Service Worker:", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
