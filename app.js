@@ -258,10 +258,7 @@ function openRecipe(recipe, triggerElement) {
     steps.appendChild(li);
   });
 
-  modal.setAttribute("role", "dialog");
-  modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-hidden", "false");
-  modal.setAttribute("aria-labelledby", "modalTitle");
 
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
