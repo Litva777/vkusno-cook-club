@@ -471,6 +471,7 @@ a {
 }
 
 .recipe-info {
+  display: block;
   padding: 20px;
 }
 
