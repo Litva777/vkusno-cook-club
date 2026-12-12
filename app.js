@@ -32,7 +32,47 @@ let selectedCategory = "Усі";
 let selectedMeal = "Усі";
 let searchTerm = "";
 let lastFocusedElement = null;
+// Обрані рецепти
+let favoriteRecipes = [];
 
+try {
+  favoriteRecipes = JSON.parse(
+    localStorage.getItem("vkusnoFavorites") || "[]"
+  );
+
+  if (!Array.isArray(favoriteRecipes)) {
+    favoriteRecipes = [];
+  }
+} catch (error) {
+  favoriteRecipes = [];
+}
+
+const favoritesGrid = document.getElementById("favoritesGrid");
+const favoritesCount = document.getElementById("favoritesCount");
+const favoritesEmptyState = document.getElementById("favoritesEmptyState");
+
+function saveFavorites() {
+  localStorage.setItem(
+    "vkusnoFavorites",
+    JSON.stringify(favoriteRecipes)
+  );
+}
+
+function isFavorite(recipeId) {
+  return favoriteRecipes.includes(recipeId);
+}
+
+function toggleFavorite(recipeId) {
+  if (isFavorite(recipeId)) {
+    favoriteRecipes = favoriteRecipes.filter(id => id !== recipeId);
+  } else {
+    favoriteRecipes.push(recipeId);
+  }
+
+  saveFavorites();
+  renderRecipes();
+  renderFavorites();
+}
 const categoryGrid = document.getElementById("categoryGrid");
 const recipeGrid = document.getElementById("recipeGrid");
 const recipeCount = document.getElementById("recipeCount");
