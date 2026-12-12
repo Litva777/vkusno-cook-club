@@ -1,5 +1,5 @@
 
-const CACHE = 'cook-club-v2';
+const CACHE = 'cook-club-v3';
 
 const FILES = [
   './',
