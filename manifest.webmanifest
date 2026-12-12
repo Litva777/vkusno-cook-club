@@ -1,0 +1,14 @@
+
+{
+  "name": "ВКУСНО — Cook Club",
+  "short_name": "ВКУСНО",
+  "description": "Колекція смачних рецептів на кожен день і свято.",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f5ef",
+  "theme_color": "#f8f5ef",
+  "icons": []
+}
