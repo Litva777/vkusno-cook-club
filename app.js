@@ -453,6 +453,7 @@ async function loadRecipes() {
 
     renderCategories();
     renderRecipes();
+    renderFavorites();
   } catch (error) {
     console.error(error);
 
