@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "vkusno-cook-club-v1";
+const CACHE_NAME = "vkusno-cook-club-v2";
 
 const APP_FILES = [
   "./",
@@ -7,7 +7,10 @@ const APP_FILES = [
   "./style.css",
   "./app.js",
   "./recipes.json",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./icons/icon-180.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
