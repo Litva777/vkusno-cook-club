@@ -154,15 +154,20 @@ function renderFavorites() {
   favoritesEmptyState.hidden = favorites.length !== 0;
   favoritesGrid.hidden = favorites.length === 0;
 }
-function createRecipeCard(recipe) {
-  const card = document.createElement("button");
+  function createRecipeCard(recipe) {
+  const card = document.createElement("article");
   card.className = "recipe-card";
-  card.type = "button";
-  card.setAttribute("aria-label", `Відкрити рецепт: ${recipe.title}`);
+
+  const openButton = document.createElement("button");
+  openButton.className = "recipe-card-open";
+  openButton.type = "button";
+  openButton.setAttribute(
+    "aria-label",
+    `Відкрити рецепт: ${recipe.title}`
+  );
 
   const imageContainer = document.createElement("span");
   imageContainer.className = "recipe-image";
-  imageContainer.setAttribute("aria-hidden", "true");
 
   const image = document.createElement("img");
   image.src = recipe.image || "";
@@ -199,11 +204,30 @@ function createRecipeCard(recipe) {
 
   details.append(time, servings);
   info.append(tag, title, description, details);
-  card.append(imageContainer, info);
+  openButton.append(imageContainer, info);
 
-  card.addEventListener("click", () => {
-    openRecipe(recipe, card);
+  openButton.addEventListener("click", () => {
+    openRecipe(recipe, openButton);
   });
+
+  const favoriteButton = document.createElement("button");
+  favoriteButton.className = "favorite-button";
+  favoriteButton.type = "button";
+
+  favoriteButton.textContent = isFavorite(recipe.id) ? "♥" : "♡";
+  favoriteButton.setAttribute("aria-pressed", String(isFavorite(recipe.id)));
+  favoriteButton.setAttribute(
+    "aria-label",
+    isFavorite(recipe.id)
+      ? "Видалити з обраного"
+      : "Додати до обраного"
+  );
+
+  favoriteButton.addEventListener("click", () => {
+    toggleFavorite(recipe.id);
+  });
+
+  card.append(openButton, favoriteButton);
 
   return card;
 }
