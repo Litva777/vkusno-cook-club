@@ -84,61 +84,10 @@ function renderCategories() {
       });
     });
 
-    categoryGrid.appendChild(card);
+    categoryGrid.appendChild(
+
+card);
   });
-}
-
-function createRecipeCard(recipe) {
-  const card = document.createElement("article");
-  card.className = "recipe-card";
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `Відкрити рецепт ${recipe.title}`);
-
-  const imageWrap = document.createElement("div");
-  imageWrap.className = "recipe-image";
-
-  const image = document.createElement("img");
-  image.src = recipe.image;
-  image.alt = recipe.title;
-  image.loading = "lazy";
-
-  const info = document.createElement("div");
-  info.className = "recipe-info";
-
-  const tag = document.createElement("span");
-  tag.className = "recipe-tag";
-  tag.textContent = recipe.category;
-
-  const title = document.createElement("h3");
-  title.textContent = recipe.title;
-
-  const description = document.createElement("p");
-  description.textContent = recipe.description;
-
-  const details = document.createElement("div");
-  details.className = "recipe-details";
-
-  const time = document.createElement("span");
-  time.textContent = `◷ ${recipe.time}`;
-
-  const servings = document.createElement("span");
-  servings.textContent = `♧ ${recipe.servings}`;
-
-  details.append(time, servings);
-  info.append(tag, title, description, details);
-  imageWrap.appendChild(image);
-  card.append(imageWrap, info);
-
-  card.addEventListener("click", () => openRecipe(recipe));
-  card.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openRecipe(recipe);
-    }
-  });
-
-  return card;
 }
 
 function renderRecipes() {
